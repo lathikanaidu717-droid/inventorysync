@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventorysync        # CHANGE: lowercase e.g. electricitybilling
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: inventorysync     # CHANGE: lowercase e.g. electricitybilling
+  template:
+    metadata:
+      labels:
+        app: inventorysync   # CHANGE: lowercase e.g. electricitybilling
+    spec:
+      containers:
+      - name: inventorysync  # CHANGE: lowercase e.g. electricitybilling
+        image: lathika11/inventorysync:latest  # CHANGE: lowercase e.g. lathika11/electricitybilling:latest
+        imagePullPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: inventorysync-service  # CHANGE: lowercase e.g. electricitybilling-service
+spec:
+  type: NodePort
+  selector:
+    app: inventorysync        # CHANGE: lowercase e.g. electricitybilling
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+      # IMPORTANT: Change nodePort for EVERY new project to avoid conflict!
+      # 1st project  -> 30008 done
+      # 2nd project  -> 30009
+      # 3rd project  -> 30010
+      # 4th project  -> 30011
+      nodePort: 30010            # CHANGE THIS NUMBER for each new project
